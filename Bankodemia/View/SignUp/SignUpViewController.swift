@@ -8,22 +8,71 @@
 import UIKit
 
 class SignUpViewController: UIViewController {
+    @IBOutlet weak var emailTextField: UITextField!
 
+    @IBOutlet weak var passwordErrorLabel: UILabel!
+    @IBOutlet weak var signUpButton: UIButton!
+    @IBOutlet weak var passwordTextField: UITextField!
+    @IBOutlet weak var emailErrorLabel: UILabel!
+    private let presenter: SignUpPresenter
+    
+    init(presenter: SignUpPresenter) {
+        self.presenter = presenter
+        super.init(nibName: "SignUpViewController", bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setupView()
+    }
+    
+    func setupView() {
+        emailTextField.delegate = self
+        passwordTextField.delegate = self
+        
+        emailTextField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
+        passwordTextField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
+        
+    }
+    
+    @objc private func textDidChange() {
+        presenter.fieldsDidChange(email: emailTextField.text ?? "",
+                                  password: passwordTextField.text ?? "")
     }
 
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func requestLogin(_ sender: UIButton) {
+        presenter.requestSignUp(email: emailTextField.text ?? "", password: passwordTextField.text ?? "")
     }
-    */
+}
 
+extension SignUpViewController: SignUpView {
+    func showPasswordError(message: String?) {
+        passwordErrorLabel.text = message
+        passwordErrorLabel.isHidden = message == nil
+    }
+    
+    func showEmailError(message: String?) {
+        emailErrorLabel.text = message
+        emailErrorLabel.isHidden = message == nil
+    }
+    
+    func setLoginButtonEnabled(_ isEnabled: Bool) {
+        signUpButton.isEnabled = isEnabled
+    }
+    
+    func manageLoader(_ isLoading: Bool) {
+        isLoading ? showLoader() : hideLoader()
+    }
+}
+
+extension SignUpViewController: UITextFieldDelegate {
+    func textFieldDidEndEditing(_ textField: UITextField) {
+        if textField == emailTextField {
+            presenter.emailDidEndEditing(textField.text ?? "")
+        }
+    }
 }

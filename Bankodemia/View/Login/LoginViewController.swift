@@ -50,6 +50,15 @@ class LoginViewController: UIViewController {
 }
 
 extension LoginViewController: LoginView {
+    func showErrorMessage(_ message: String) {
+        showErrorAlert(message: message)
+    }
+    
+    func showPasswordError(message: String?) {
+        passwordErrorLabel.text = message
+        passwordErrorLabel.isHidden = message == nil
+    }
+    
     func showEmailError(message: String?) {
         emailErrorLabel.text = message
         emailErrorLabel.isHidden = message == nil

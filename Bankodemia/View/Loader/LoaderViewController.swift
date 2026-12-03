@@ -19,7 +19,9 @@ class LoaderViewController: UIViewController {
     }
     
     private func setupView() {
-        let animation = LottieAnimationView(name: "loader")
+        // El archivo del bundle es loader_2.json: con "loader" Lottie no
+        // encuentra nada y el loader se ve como una pantalla blanca vacía.
+        let animation = LottieAnimationView(name: "loader_2")
         animation.loopMode = .loop
         animation.contentMode = .scaleAspectFit
         animation.translatesAutoresizingMaskIntoConstraints = false

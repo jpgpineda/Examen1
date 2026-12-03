@@ -21,12 +21,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let window = UIWindow(windowScene: windowScene)
         let navigationController = UINavigationController()
         
-        let coordinator = AppCoordinator(navigationController: navigationController,
+        let coordinator = AppCoordinator(window: window,
+                                         navigationController: navigationController,
                                          factory: AppDIContainer())
         coordinator.start()
-        
-        window.rootViewController = navigationController
-        window.makeKeyAndVisible()
         
         self.window = window
         self.coordinator = coordinator

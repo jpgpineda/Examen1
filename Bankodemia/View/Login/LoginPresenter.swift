@@ -12,6 +12,7 @@ protocol LoginView: AnyObject {
     func showPasswordError(message: String?)
     func setLoginButtonEnabled(_ isEnabled: Bool)
     func manageLoader(_ isLoading: Bool)
+    func showErrorMessage(_ message: String)
 }
 
 final class LoginPresenter {
@@ -46,12 +47,12 @@ final class LoginPresenter {
         Task { @MainActor [weak self] in
             guard let self = self else { return }
             do {
-                let user = try await self.authRepository.signUp(email: email, password: password)
+                let user = try await self.authRepository.signIn(email: email, password: password)
                 self.view?.manageLoader(false)
                 self.onLoginSuccess()
             } catch {
                 self.view?.manageLoader(false)
-                self.view?.showEmailError(message: error.localizedDescription)
+                self.view?.showErrorMessage(error.localizedDescription)
             }
         }
     }

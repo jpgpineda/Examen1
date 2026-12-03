@@ -21,7 +21,7 @@ final class UserRepository: UserRepositoryProtocol {
     }
     
     func save(_ user: UserProfile) async throws {
-        var data: [String: Any] = [
+        let data: [String: Any] = [
             "name": user.name,
             "email": user.email,
             "lastName": user.lastName,
